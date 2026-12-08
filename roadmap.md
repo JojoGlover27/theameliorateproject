@@ -1,3 +1,4 @@
+- [ ] Add the main Events & Workshops landing page with visible Upcoming Events, Completed Workshops and Community Engagements categories, two completed workshop detail pages and verified historical states.
 # TRANSform integration
 - [x] Add six owner-approved Amelio impact cards to the main homepage with staggered card/count-up animation and reduced-motion support; desktop/mobile checks and all 27 tests pass, with TRANSform figures unchanged.
 - [x] Fix the blank-screen crash: the recap gallery now reads its slide list defensively, so an incomplete recap record shows the empty state instead of failing; component test added (19 tests pass), preview reloaded clean.
