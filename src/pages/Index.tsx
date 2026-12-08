@@ -5,6 +5,7 @@ import EcosystemSection from "@/components/EcosystemSection";
 import AboutSection from "@/components/AboutSection";
 import WhyWeExistSection from "@/components/WhyWeExistSection";
 import OurJourneySection from "@/components/OurJourneySection";
+import ImpactSection from "@/components/ImpactSection";
 import MissionSection from "@/components/MissionSection";
 import TheoryOfChangeSection from "@/components/TheoryOfChangeSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
@@ -26,6 +27,7 @@ const Index = () => (
     <TheoryOfChangeSection />
     <WhyWeExistSection />
     <OurJourneySection />
+    <ImpactSection />
     <TestimonialsSection />
     <DonationSection />
     <FaqSection />

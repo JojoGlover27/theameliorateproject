@@ -42,6 +42,23 @@ export const transformImpact = [
   { id: "feedback", value: 21, label: "Feedback Responses", description: "Responses received following the workshop." },
 ] as const;
 
+export interface AmelioImpactStat {
+  id: string;
+  value: number;
+  label: string;
+  suffix?: "+";
+}
+
+// Owner-approved organisation-wide figures; keep supporting breakdowns out of the cards.
+export const amelioImpact: readonly AmelioImpactStat[] = [
+  { id: "years-active", value: 1, suffix: "+", label: "Years Active" },
+  { id: "community-members", value: 96, label: "Community Members" },
+  { id: "initiatives-launched", value: 4, label: "Initiatives Launched" },
+  { id: "workshops-conducted", value: 2, label: "Workshops Conducted" },
+  { id: "research-assessments", value: 1, label: "Research & Needs Assessments" },
+  { id: "community-reached", value: 197, suffix: "+", label: "Community Reached" },
+];
+
 export interface TransformResource {
   id: string;
   title: string;

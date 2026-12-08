@@ -9,7 +9,7 @@ import recap7 from "@/assets/transform-healthcare-recap-7.webp";
 import recap8 from "@/assets/transform-healthcare-recap-8.webp";
 import recap9 from "@/assets/transform-healthcare-recap-9.webp";
 import { describe, expect, it } from "vitest";
-import { transformImpact, getPublishedResources, getPublishedWorkshops, isCalendarDate, isValidExternalUrl, TRANSFORM_WHATSAPP_INVITE_URL, transformWorkshops, type TransformResource, type TransformWorkshop } from "./transform";
+import { amelioImpact, transformImpact, getPublishedResources, getPublishedWorkshops, isCalendarDate, isValidExternalUrl, TRANSFORM_WHATSAPP_INVITE_URL, transformWorkshops, type TransformResource, type TransformWorkshop } from "./transform";
 
 describe("TRANSform publication safeguards", () => {
   it("keeps the confirmed healthcare workshop date", () => {
@@ -56,11 +56,24 @@ describe("TRANSform publication safeguards", () => {
     expect(isCalendarDate("2026-10-21")).toBe(true);
   });
 });
- describe("Owner-confirmed first-workshop impact", () => {
-  it("keeps 1 workshops", () => { expect(transformImpact.find(item => item.id === "workshops")?.value).toBe(1); });
+describe("Owner-confirmed first-workshop impact", () => {
+  it("keeps 1 workshop", () => { expect(transformImpact.find(item => item.id === "workshops")?.value).toBe(1); });
   it("keeps 27 participants", () => { expect(transformImpact.find(item => item.id === "participants")?.value).toBe(27); });
   it("keeps 71 registrations", () => { expect(transformImpact.find(item => item.id === "registrations")?.value).toBe(71); });
-  it("keeps 21 feedback", () => { expect(transformImpact.find(item => item.id === "feedback")?.value).toBe(21); });
+  it("keeps 21 feedback responses", () => { expect(transformImpact.find(item => item.id === "feedback")?.value).toBe(21); });
+});
+
+describe("Owner-approved Amelio impact", () => {
+  it("shows 1+ Years Active", () => { expect(amelioImpact.find(item => item.id === "years-active")).toMatchObject({ value: 1, suffix: "+", label: "Years Active" }); });
+  it("shows only 96 for Community Members", () => { expect(amelioImpact.find(item => item.id === "community-members")).toEqual({ id: "community-members", value: 96, label: "Community Members" }); });
+  it("shows 4 Initiatives Launched", () => { expect(amelioImpact.find(item => item.id === "initiatives-launched")?.value).toBe(4); });
+  it("shows 2 Workshops Conducted", () => { expect(amelioImpact.find(item => item.id === "workshops-conducted")?.value).toBe(2); });
+  it("shows 1 Research & Needs Assessments", () => { expect(amelioImpact.find(item => item.id === "research-assessments")).toMatchObject({ value: 1, label: "Research & Needs Assessments" }); });
+  it("shows only 197+ for Community Reached", () => { expect(amelioImpact.find(item => item.id === "community-reached")).toEqual({ id: "community-reached", value: 197, suffix: "+", label: "Community Reached" }); });
+  it("keeps exactly six figures without card breakdowns", () => { expect(amelioImpact).toHaveLength(6); expect(amelioImpact.every(item => !("description" in item))).toBe(true); });
+});
+
+describe("Owner-supplied workshop recap", () => {
   it("opens with the workshop flyer, then the nine supplied slides in order (10 total)", () => { const slides = transformWorkshops.find(event => event.id === "healthcare-spaces-2026-10-30")?.recap?.slides; expect(slides?.map(slide => slide.url)).toEqual([healthcareFlyerUrl, recap1, recap2, recap3, recap4, recap5, recap6, recap7, recap8, recap9]); });
   it("bundles every recap slide with the site so none depends on an external image host", () => { const slides = transformWorkshops.find(event => event.id === "healthcare-spaces-2026-10-30")?.recap?.slides ?? []; expect(slides).toHaveLength(10); expect(slides.slice(1).every(slide => !/^(https?:)?\/\//.test(slide.url) && slide.url.includes("transform-healthcare-recap"))).toBe(true); });
 });
