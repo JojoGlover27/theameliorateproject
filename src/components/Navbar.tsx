@@ -19,6 +19,7 @@ const primaryLinks = [
 ];
 
 const moreLinks: { label: string; href: string; external?: boolean }[] = [
+  { label: "Events & Workshops", href: "/events-workshops" },
   { label: "TRANSform", href: "/transform" },
   { label: "Our Story", href: "/our-story" },
   { label: "Blog / Updates", href: "/blog" },

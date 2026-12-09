@@ -17,9 +17,9 @@ export default function EventCard({ event, tint }: { event: AmelioEvent; tint: s
       <h3 className="text-2xl leading-tight mt-4 mb-2"><Link to={detailPath} className="hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">{event.title}</Link></h3>
       {event.subtitle && <p className="font-medium text-sm leading-relaxed mb-4">{event.subtitle}</p>}
       <dl className="space-y-2.5 text-sm text-muted-foreground mb-5">
-        <div className="flex gap-2.5"><CalendarDays className="h-4 w-4 mt-0.5 shrink-0 text-primary" aria-hidden="true" /><dd><dt className="sr-only">Date</dt><time dateTime={event.date}>{formatEventDate(event.date)}</time></dd></div>
-        <div className="flex gap-2.5"><Clock3 className="h-4 w-4 mt-0.5 shrink-0 text-primary" aria-hidden="true" /><dd><dt className="sr-only">Time</dt>{formatEventTime(event)}</dd></div>
-        <div className="flex gap-2.5"><MapPin className="h-4 w-4 mt-0.5 shrink-0 text-primary" aria-hidden="true" /><dd><dt className="sr-only">Format</dt>{formatEventFormat(event)}</dd></div>
+        <div className="flex gap-2.5"><CalendarDays className="h-4 w-4 mt-0.5 shrink-0 text-primary" aria-hidden="true" /><div><dt className="sr-only">Date</dt><dd><time dateTime={event.date}>{formatEventDate(event.date)}</time></dd></div></div>
+        <div className="flex gap-2.5"><Clock3 className="h-4 w-4 mt-0.5 shrink-0 text-primary" aria-hidden="true" /><div><dt className="sr-only">Time</dt><dd>{formatEventTime(event)}</dd></div></div>
+        <div className="flex gap-2.5"><MapPin className="h-4 w-4 mt-0.5 shrink-0 text-primary" aria-hidden="true" /><div><dt className="sr-only">Format</dt><dd>{formatEventFormat(event)}</dd></div></div>
       </dl>
       <p className="text-sm text-muted-foreground leading-relaxed mb-6">{event.shortDescription}</p>
       <div className="mt-auto flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3">
