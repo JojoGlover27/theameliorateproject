@@ -6,6 +6,7 @@ import RotatingKeywordsBar from "@/components/RotatingKeywordsBar";
 import Footer from "@/components/Footer";
 import NotFound from "@/pages/NotFound";
 import EventRecapGallery from "@/components/events/EventRecapGallery";
+import EventStatusBadge from "@/components/events/EventStatusBadge";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { amelioEvents, formatEventDate, formatEventFormat, formatEventTime, getEventBySlug, getRegistrationUrl } from "@/data/events";
@@ -39,7 +40,7 @@ export default function EventDetail() {
         <Button asChild variant="link" className="px-0 mb-8"><Link to={`/events-workshops#${categoryAnchor}`}><ArrowLeft aria-hidden="true" />Back to Events &amp; Workshops</Link></Button>
         <article>
           <header className="text-center max-w-4xl mx-auto mb-10">
-            <span className={`inline-block rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-[0.08em] ${upcoming ? "bg-brand-teal text-primary-foreground" : "bg-primary text-primary-foreground"}`}>{upcoming ? "Upcoming" : "Completed"}</span>
+            <EventStatusBadge upcoming={upcoming} className="px-4 py-1.5" />
             <h1 className="text-4xl md:text-5xl leading-tight mt-5 mb-4">{event.title}</h1>
             {event.subtitle && <p className="text-xl md:text-2xl text-muted-foreground leading-relaxed">{event.subtitle}</p>}
           </header>

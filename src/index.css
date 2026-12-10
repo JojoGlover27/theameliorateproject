@@ -160,3 +160,31 @@
   }
 }
 
+/* Bubbly multi-colour status pill — same colour family as the TRANSform "Completed" pill */
+.status-bubble {
+  background-image:
+    radial-gradient(ellipse 55% 38% at 22% 12%, hsl(0 0% 100% / 0.3) 0%, hsl(0 0% 100% / 0) 70%),
+    linear-gradient(110deg, hsl(var(--primary)) 0%, hsl(var(--brand-magenta)) 25%, hsl(var(--brand-blue)) 50%, hsl(var(--brand-magenta)) 75%, hsl(var(--primary)) 100%);
+  background-size: 100% 100%, 200% 100%;
+  background-position: 0% 0%, 0% 50%;
+  animation: status-bubble-drift 6s ease-in-out infinite, status-bubble-bounce 3.2s ease-in-out infinite;
+  box-shadow: 0 8px 20px -10px hsl(var(--brand-magenta) / 0.6), 0 3px 8px -3px hsl(var(--brand-blue) / 0.5);
+}
+
+@keyframes status-bubble-drift {
+  0%, 100% { background-position: 0% 0%, 0% 50%; }
+  50% { background-position: 0% 0%, 100% 50%; }
+}
+
+@keyframes status-bubble-bounce {
+  0%, 100% { transform: scale(1) translateY(0); }
+  30% { transform: scale(1.07) translateY(-2px); }
+  60% { transform: scale(0.97) translateY(1px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status-bubble {
+    animation: none;
+  }
+}
+

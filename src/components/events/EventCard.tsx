@@ -1,6 +1,7 @@
 import { ArrowRight, CalendarDays, Clock3, ExternalLink, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import EventStatusBadge from "@/components/events/EventStatusBadge";
 import { formatEventDate, formatEventFormat, formatEventTime, getRegistrationUrl, type AmelioEvent } from "@/data/events";
 
 export default function EventCard({ event, tint }: { event: AmelioEvent; tint: string }) {
@@ -13,7 +14,7 @@ export default function EventCard({ event, tint }: { event: AmelioEvent; tint: s
       <img src={event.flyer.url} alt={event.flyer.alt} width={1024} height={1536} loading="lazy" className="w-full aspect-[4/5] object-contain" />
     </Link>
     <div className="p-6 flex flex-col flex-1">
-      <span className={`self-start rounded-full px-3 py-1 text-xs font-bold uppercase tracking-[0.08em] ${upcoming ? "bg-brand-teal text-primary-foreground" : "bg-primary text-primary-foreground"}`}>{upcoming ? "Upcoming" : "Completed"}</span>
+      <EventStatusBadge upcoming={upcoming} className="self-start" />
       <h3 className="text-2xl leading-tight mt-4 mb-2"><Link to={detailPath} className="hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">{event.title}</Link></h3>
       {event.subtitle && <p className="font-medium text-sm leading-relaxed mb-4">{event.subtitle}</p>}
       <dl className="space-y-2.5 text-sm text-muted-foreground mb-5">
