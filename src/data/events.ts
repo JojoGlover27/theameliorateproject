@@ -1,4 +1,4 @@
-import hivFlyer from "@/assets/community-hiv-treatment-workshop-poster.png.asset.json";
+import hivFlyer from "@/assets/when-we-stop-workshop.webp.asset.json";
 import { isCalendarDate, isValidExternalUrl, transformWorkshops } from "./transform";
 
 export type EventCategory = "upcoming" | "completed-workshops" | "community-engagements";
