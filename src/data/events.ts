@@ -100,7 +100,7 @@ export const amelioEvents: AmelioEvent[] = [
     venue: "Google Meet",
     organiser: "The Ameliorate Project",
     flyer: {
-      url: hivFlyer.url,
+      url: new URL(hivFlyer.url, "https://theameliorateproject.lovable.app").href,
       alt: "Original community workshop poster for WHEN WE STOP: HIV Medication Defaulting, the Consequences and Re-engaging, held online on Sunday, 29 November 2026.",
     },
     shortDescription: "A community workshop explored HIV medication defaulting, its consequences and the importance of re-engaging with treatment and care.",
